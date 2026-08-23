@@ -547,7 +547,7 @@ function outroTamanho(i){
   location.href = `produto.html?id=${encodeURIComponent(cart[i].id)}`;
 }
 
-function abrirEntrega(){
+async function abrirEntrega(){
   if(!cart.length) return;
 
   document.getElementById("cartStep").classList.add("hidden");
@@ -561,6 +561,12 @@ function abrirEntrega(){
   document.getElementById("step3").classList.remove("active");
 
   restore();
+
+  /* Se já existe endereço salvo e CEP válido,
+     calcula o frete automaticamente sem exigir
+     que a cliente apague/digite um número. */
+  await calcularFreteSalvoSePossivel();
+
   scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -628,6 +634,54 @@ function itensPayload(){
     tamanho: String(i.tamanho || ""),
     quantidade: Math.max(1,Number(i.quantidade || 1))
   }));
+}
+
+function dadosEntregaPreenchidos(){
+  const d = dataForm();
+
+  return (
+    d.cliente_nome.length >= 3 &&
+    d.cliente_email.includes("@") &&
+    d.cliente_telefone.length >= 10 &&
+    d.cep.length === 8 &&
+    !!d.rua_cliente &&
+    !!d.numero_cliente &&
+    !!d.bairro_cliente &&
+    !!d.cidade_cliente &&
+    d.estado_cliente.length === 2
+  );
+}
+
+async function calcularFreteSalvoSePossivel(){
+  const cepLimpo =
+    document
+      .getElementById("cep")
+      .value
+      .replace(/\D/g,"");
+
+  if(
+    cepLimpo.length !== 8 ||
+    !dadosEntregaPreenchidos()
+  ){
+    return;
+  }
+
+  /* Se já temos opções válidas, não chama a API de novo. */
+  if(
+    Array.isArray(opcoesFrete) &&
+    opcoesFrete.length > 0 &&
+    freteSelecionado
+  ){
+    return;
+  }
+
+  const list =
+    document.getElementById("shippingList");
+
+  list.innerHTML =
+    `<div class="shipping-loading">Calculando opções de entrega...</div>`;
+
+  await calcularFreteCarrinho();
 }
 
 async function calcularFreteCarrinho(){
@@ -810,7 +864,9 @@ function restore(){
     document.getElementById("bairro").value = d.bairro_cliente || "";
     document.getElementById("cidade").value = d.cidade_cliente || "";
     document.getElementById("estado").value = d.estado_cliente || "";
-  }catch{}
+  }catch(error){
+    console.error("Não foi possível restaurar os dados de entrega:",error);
+  }
 }
 
 function formatCep(v){
@@ -843,6 +899,25 @@ document.getElementById("cep").addEventListener("input",e=>{
       calcularFreteCarrinho();
     },500);
   }
+});
+
+/* Se a cliente alterar qualquer parte importante do endereço
+   depois de uma cotação, o frete antigo deixa de valer. */
+["rua","numero","bairro","cidade","estado"].forEach(id=>{
+  const campo = document.getElementById(id);
+
+  if(!campo) return;
+
+  campo.addEventListener("change",()=>{
+    if(!freteSelecionado && !opcoesFrete.length) return;
+
+    freteSelecionado = null;
+    opcoesFrete = [];
+    document.getElementById("shippingList").innerHTML = "";
+    atualizarTotais();
+
+    calcularFreteSalvoSePossivel();
+  });
 });
 
 async function finalizarPagamento(){
