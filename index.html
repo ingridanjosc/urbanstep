@@ -1260,6 +1260,97 @@ body.light-theme footer{background:#fff}
 body.light-theme .footer-description,body.light-theme .footer-links a{color:#626a75}
 body.light-theme .cart-count{border-color:#fff}
 
+
+/* ===== AJUSTES MOBILE DOS PRODUTOS ===== */
+@media(max-width:600px){
+    .product{
+        cursor:pointer;
+    }
+
+    .product .buy-now{
+        display:none !important;
+    }
+}
+
+
+/* ===== MODAL DE SUPORTE DO RODAPÉ ===== */
+.support-modal{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.72);
+    backdrop-filter:blur(8px);
+}
+.support-modal.open{display:flex}
+.support-modal-card{
+    position:relative;
+    width:min(620px,100%);
+    max-height:84vh;
+    overflow:auto;
+    padding:28px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--card);
+    box-shadow:0 25px 80px rgba(0,0,0,.45);
+}
+.support-modal-close{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--text);
+    font-size:21px;
+}
+.support-modal-label{
+    color:var(--blue-light);
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:8px;
+}
+.support-modal-card h2{
+    font-family:"Barlow Condensed",sans-serif;
+    font-size:34px;
+    line-height:1;
+    margin-bottom:18px;
+}
+.support-modal-card p,
+.support-modal-card li{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.75;
+}
+.support-modal-card ul{padding-left:18px}
+.support-modal-card li+li{margin-top:7px}
+.size-guide{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin:16px 0;
+}
+.size-guide div{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-size:11px;
+}
+body.light-theme .support-modal-card{background:#fff}
+@media(max-width:600px){
+    .support-modal-card{padding:24px 18px}
+    .size-guide{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 
@@ -1868,23 +1959,23 @@ body.light-theme .cart-count{border-color:#fff}
         id="footerBrands"
     >
 
-        <a href="#catalogo">
+        <a href="#catalogo" onclick="filtrarMarcaRodape('NIKE'); return false;">
             Nike
         </a>
 
-        <a href="#catalogo">
+        <a href="#catalogo" onclick="filtrarMarcaRodape('ADIDAS'); return false;">
             Adidas
         </a>
 
-        <a href="#catalogo">
+        <a href="#catalogo" onclick="filtrarMarcaRodape('NEW BALANCE'); return false;">
             New Balance
         </a>
 
-        <a href="#catalogo">
+        <a href="#catalogo" onclick="filtrarMarcaRodape('JORDAN'); return false;">
             Jordan
         </a>
 
-        <a href="#catalogo">
+        <a href="#catalogo" onclick="filtrarMarcaRodape('ASICS'); return false;">
             Asics
         </a>
 
@@ -1901,15 +1992,15 @@ body.light-theme .cart-count{border-color:#fff}
 
     <div class="footer-links">
 
-        <a href="#">
+        <a href="minha-conta.html">
             Rastrear Pedido
         </a>
 
-        <a href="trocas-devolucoes.html">
+        <a href="trocas-devolucoes-reembolsos.html">
             Trocas, Devoluções e Reembolsos
         </a>
 
-        <a href="#">
+        <a href="javascript:void(0)" onclick="abrirAjudaRodape('tamanhos')">
             Guia de Tamanhos
         </a>
 
@@ -1920,7 +2011,7 @@ body.light-theme .cart-count{border-color:#fff}
             Contato
         </a>
 
-        <a href="#">
+        <a href="javascript:void(0)" onclick="abrirAjudaRodape('faq')">
             FAQ
         </a>
 
@@ -1960,6 +2051,15 @@ body.light-theme .cart-count{border-color:#fff}
 
 </footer>
 
+
+
+<!-- MODAL DE SUPORTE -->
+<div class="support-modal" id="supportModal" aria-hidden="true">
+    <div class="support-modal-card" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
+        <button class="support-modal-close" type="button" onclick="fecharAjudaRodape()" aria-label="Fechar">×</button>
+        <div id="supportModalContent"></div>
+    </div>
+</div>
 
 <!-- ===================================
      WHATSAPP
@@ -2207,6 +2307,10 @@ function criarProdutoHTML(
 
         <article
             class="product"
+            role="link"
+            tabindex="0"
+            onclick="abrirProduto(${produto.id})"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProduto(${produto.id});}"
             data-name="${escapeHTML(
                 (
                     produto.nome +
@@ -2234,7 +2338,7 @@ function criarProdutoHTML(
 
                 <button
                     class="buy-now"
-                    onclick="abrirProduto(${produto.id})"
+                    onclick="event.stopPropagation(); abrirProduto(${produto.id})"
                 >
 
                     COMPRAR AGORA
@@ -2500,6 +2604,114 @@ document
 
         }
     );
+
+
+
+/* ===================================
+   RODAPÉ: MARCAS + SUPORTE
+=================================== */
+
+function filtrarMarcaRodape(marca) {
+
+    const input =
+        document.getElementById("searchInput");
+
+    input.value =
+        marca;
+
+    mostrarTodoCatalogo =
+        true;
+
+    renderizarProdutos();
+
+    document
+        .getElementById("catalogo")
+        .scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+}
+
+function abrirAjudaRodape(tipo) {
+
+    const modal =
+        document.getElementById("supportModal");
+
+    const content =
+        document.getElementById("supportModalContent");
+
+    if(tipo === "tamanhos") {
+
+        content.innerHTML = `
+            <div class="support-modal-label">URBANSTEP / AJUDA</div>
+            <h2 id="supportModalTitle">GUIA DE TAMANHOS</h2>
+            <p>Meça o pé do calcanhar até a ponta do dedo maior e compare com a tabela. Se ficar entre duas medidas, dê preferência ao tamanho que ofereça mais conforto.</p>
+
+            <div class="size-guide">
+                <div><strong>34</strong><span>22,5 cm</span></div>
+                <div><strong>35</strong><span>23,0 cm</span></div>
+                <div><strong>36</strong><span>24,0 cm</span></div>
+                <div><strong>37</strong><span>24,5 cm</span></div>
+                <div><strong>38</strong><span>25,0 cm</span></div>
+                <div><strong>39</strong><span>26,0 cm</span></div>
+            </div>
+
+            <p><strong>Dica:</strong> faça a medição antes de escolher o tamanho. Alguns modelos podem ter pequenas diferenças de forma; confira também as informações exibidas na página do produto.</p>
+        `;
+
+    } else {
+
+        content.innerHTML = `
+            <div class="support-modal-label">URBANSTEP / SUPORTE</div>
+            <h2 id="supportModalTitle">PERGUNTAS FREQUENTES</h2>
+            <ul>
+                <li><strong>Como acompanho meu pedido?</strong><br>Entre em Minha Conta e abra Meus Pedidos para acompanhar pagamento, envio e rastreamento.</li>
+                <li><strong>Como funciona o frete?</strong><br>As opções são calculadas durante a compra com base no CEP e nos produtos da sacola.</li>
+                <li><strong>Posso trocar ou devolver?</strong><br>As solicitações elegíveis podem ser abertas em Minha Conta → Trocas e Devoluções.</li>
+                <li><strong>Como acompanho um reembolso?</strong><br>O status e os dados do reembolso aparecem na mesma área de Trocas e Devoluções.</li>
+                <li><strong>Preciso de ajuda?</strong><br>Use o botão do WhatsApp para falar com o atendimento.</li>
+            </ul>
+        `;
+
+    }
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
+
+}
+
+function fecharAjudaRodape() {
+
+    const modal =
+        document.getElementById("supportModal");
+
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
+
+}
+
+document.addEventListener("click", function(event){
+
+    const modal =
+        document.getElementById("supportModal");
+
+    if(
+        modal &&
+        event.target === modal
+    ){
+        fecharAjudaRodape();
+    }
+
+});
+
+document.addEventListener("keydown", function(event){
+
+    if(event.key === "Escape"){
+        fecharAjudaRodape();
+    }
+
+});
 
 
 /* ===================================
