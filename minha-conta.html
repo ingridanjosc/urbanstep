@@ -561,6 +561,52 @@ body.light-theme .return-form textarea{
   .return-request-head{flex-direction:column}
 }
 
+
+.customer-refund{
+  margin-top:12px;
+  padding:13px;
+  border:1px solid rgba(99,217,151,.28);
+  border-radius:11px;
+  background:rgba(99,217,151,.04);
+}
+.customer-refund-title{
+  color:#63d997;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+.customer-refund-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+.customer-refund-item{
+  padding:9px;
+  border:1px solid #28312e;
+  border-radius:9px;
+}
+.customer-refund-label{
+  color:#7f8791;
+  font-size:8px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.customer-refund-value{
+  font-size:10px;
+  font-weight:800;
+}
+body.light-theme .customer-refund{
+  background:#f7fcf9;
+}
+body.light-theme .customer-refund-item{
+  border-color:#dce9e1;
+}
+@media(max-width:600px){
+  .customer-refund-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
@@ -1276,6 +1322,88 @@ async function criarSolicitacaoDevolucao(pedidoId){
   }
 }
 
+
+function refundMethodLabel(method){
+  const labels = {
+    infinitepay_pix:"InfinitePay - Pix",
+    infinitepay_cartao:"InfinitePay - Cartão",
+    pix_manual:"Pix",
+    outro:"Outro"
+  };
+  return labels[method] || "Meio de pagamento da compra";
+}
+
+function refundHtml(solicitacao){
+
+  const temDados =
+    solicitacao.valor_reembolso != null
+    ||
+    solicitacao.reembolsado_em
+    ||
+    solicitacao.status === "reembolso_processando"
+    ||
+    solicitacao.status === "reembolsado";
+
+  if(!temDados){
+    return "";
+  }
+
+  const valor =
+    solicitacao.valor_reembolso != null
+      ? money(solicitacao.valor_reembolso)
+      : "A confirmar";
+
+  const metodo =
+    refundMethodLabel(
+      solicitacao.metodo_reembolso
+    );
+
+  const data =
+    solicitacao.reembolsado_em
+      ? formatDate(solicitacao.reembolsado_em)
+      : (
+          solicitacao.status === "reembolso_processando"
+            ? "Em processamento"
+            : "Aguardando confirmação"
+        );
+
+  const referencia =
+    solicitacao.referencia_reembolso
+      ? escapeHtml(solicitacao.referencia_reembolso)
+      : "—";
+
+  return `
+    <div class="customer-refund">
+      <div class="customer-refund-title">
+        ${solicitacao.reembolsado_em ? "REEMBOLSO REALIZADO ✓" : "REEMBOLSO"}
+      </div>
+
+      <div class="customer-refund-grid">
+        <div class="customer-refund-item">
+          <div class="customer-refund-label">Valor</div>
+          <div class="customer-refund-value">${valor}</div>
+        </div>
+
+        <div class="customer-refund-item">
+          <div class="customer-refund-label">Método</div>
+          <div class="customer-refund-value">${escapeHtml(metodo)}</div>
+        </div>
+
+        <div class="customer-refund-item">
+          <div class="customer-refund-label">Data</div>
+          <div class="customer-refund-value">${escapeHtml(data)}</div>
+        </div>
+
+        <div class="customer-refund-item">
+          <div class="customer-refund-label">Referência</div>
+          <div class="customer-refund-value">${referencia}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+
 async function carregarDevolucoes(){
 
   const loading =
@@ -1325,7 +1453,11 @@ async function carregarDevolucoes(){
       solicitado_em,
       atualizado_em,
       resolvido_em,
-      observacao_admin
+      observacao_admin,
+      valor_reembolso,
+      reembolsado_em,
+      referencia_reembolso,
+      metodo_reembolso
     `)
     .eq(
       "user_id",
@@ -1556,6 +1688,8 @@ async function carregarDevolucoes(){
               ${solicitacao.observacao ? `<br><strong>Observação:</strong> ${escapeHtml(solicitacao.observacao)}` : ""}
               ${solicitacao.observacao_admin ? `<br><strong>Resposta da UrbanStep:</strong> ${escapeHtml(solicitacao.observacao_admin)}` : ""}
             </div>
+
+            ${refundHtml(solicitacao)}
 
           </div>
         `;
