@@ -155,6 +155,23 @@ body.light-theme .primary{background:#111318;color:#fff}
 body.light-theme .primary:hover:not(:disabled){background:var(--blue);color:#fff}
 @media(max-width:600px){.theme-toggle{width:38px;height:38px}.header-right{gap:8px}}
 
+
+.checkout-policy-note{
+  margin-top:14px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.6;
+  text-align:center;
+}
+.checkout-policy-note a{
+  color:var(--blue-light);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.checkout-policy-note a:hover{
+  opacity:.85;
+}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -354,6 +371,14 @@ body.light-theme .primary:hover:not(:disabled){background:var(--blue);color:#fff
           <button id="payButton" class="primary" style="margin-top:0" onclick="finalizarPagamento()">
             FINALIZAR COMPRA →
           </button>
+
+<div class="checkout-policy-note">
+  Ao finalizar a compra, você declara que leu e está de acordo com nossos
+  <a href="trocas-devolucoes-reembolsos.html" target="_blank" rel="noopener noreferrer">
+    termos de trocas, devoluções e reembolsos
+  </a>.
+</div>
+
         </div>
 
         <div id="checkoutMessage" class="checkout-message"></div>
