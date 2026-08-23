@@ -550,6 +550,15 @@ body.light-theme .return-admin-section + .return-admin-section{
   .return-item-admin{grid-template-columns:46px 1fr}
 }
 
+
+.refund-box{margin-top:18px;padding:15px;border:1px solid #2d343e;border-radius:12px;background:#0b0e12}
+.refund-title{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:900;margin-bottom:12px}
+.refund-total{display:flex;justify-content:space-between;gap:12px;padding:12px 0;margin-bottom:12px;border-bottom:1px solid #252b33;font-size:11px}
+.refund-total strong{font-size:14px}
+.refund-warning{margin-top:10px;color:#f1bf63;font-size:9px;line-height:1.6}
+.refund-done{margin-top:12px;padding:12px;border:1px solid rgba(99,217,151,.30);border-radius:10px;color:#63d997;font-size:10px;line-height:1.7}
+body.light-theme .refund-box{background:#fafbfc;border-color:#dfe3e8}
+body.light-theme .refund-total{border-color:#e1e4e8}
 </style>
 </head>
 
@@ -1530,7 +1539,12 @@ async function carregarDevolucoesAdmin(){
         solicitado_em,
         atualizado_em,
         resolvido_em,
-        observacao_admin
+        observacao_admin,
+        valor_reembolso,
+        reembolsado_em,
+        referencia_reembolso,
+        metodo_reembolso,
+        reembolso_observacao
       `)
       .order("solicitado_em",{
         ascending:false
@@ -1679,6 +1693,23 @@ async function carregarDevolucoesAdmin(){
             ref =>
               Number(ref.solicitacao_id) ===
               Number(solicitacao.id)
+          );
+
+        const valorItensSelecionados =
+          refs.reduce(
+            (total,ref)=>{
+              const item =
+                itensPedido.find(
+                  i => Number(i.id) === Number(ref.item_pedido_id)
+                );
+
+              if(!item) return total;
+
+              return total +
+                Number(item.preco_unitario || 0) *
+                Number(ref.quantidade || 1);
+            },
+            0
           );
 
         const itensHtml =
@@ -1837,6 +1868,65 @@ async function carregarDevolucoesAdmin(){
 
                 </div>
 
+                <div class="refund-box">
+                  <div class="refund-title">REEMBOLSO</div>
+
+                  <div class="refund-total">
+                    <span>Valor dos produtos selecionados</span>
+                    <strong>${money(valorItensSelecionados)}</strong>
+                  </div>
+
+                  <div class="edit-grid">
+                    <div class="field">
+                      <label>Valor do reembolso</label>
+                      <input id="refund-value-${solicitacao.id}" type="number" min="0" step="0.01"
+                        value="${solicitacao.valor_reembolso != null ? Number(solicitacao.valor_reembolso).toFixed(2) : valorItensSelecionados.toFixed(2)}">
+                    </div>
+
+                    <div class="field">
+                      <label>Método</label>
+                      <select id="refund-method-${solicitacao.id}">
+                        <option value="">Selecione</option>
+                        <option value="infinitepay_pix" ${solicitacao.metodo_reembolso === "infinitepay_pix" ? "selected" : ""}>InfinitePay - Pix</option>
+                        <option value="infinitepay_cartao" ${solicitacao.metodo_reembolso === "infinitepay_cartao" ? "selected" : ""}>InfinitePay - Cartão</option>
+                        <option value="pix_manual" ${solicitacao.metodo_reembolso === "pix_manual" ? "selected" : ""}>Pix manual</option>
+                        <option value="outro" ${solicitacao.metodo_reembolso === "outro" ? "selected" : ""}>Outro</option>
+                      </select>
+                    </div>
+
+                    <div class="field full">
+                      <label>Referência / comprovante</label>
+                      <input id="refund-reference-${solicitacao.id}"
+                        value="${escapeHtml(solicitacao.referencia_reembolso || "")}"
+                        placeholder="Código, NSU ou referência">
+                    </div>
+
+                    <div class="field full">
+                      <label>Observação interna</label>
+                      <textarea class="return-textarea" id="refund-note-${solicitacao.id}"
+                        placeholder="Informações sobre o estorno...">${escapeHtml(solicitacao.reembolso_observacao || "")}</textarea>
+                    </div>
+                  </div>
+
+                  ${
+                    solicitacao.reembolsado_em
+                    ? `<div class="refund-done"><strong>REEMBOLSO REGISTRADO ✓</strong><br>${money(solicitacao.valor_reembolso)} · ${formatDate(solicitacao.reembolsado_em)}</div>`
+                    : `
+                      <div class="actions">
+                        <button class="btn primary" id="refund-button-${solicitacao.id}"
+                          onclick="registrarReembolso(${solicitacao.id})">
+                          REGISTRAR REEMBOLSO
+                        </button>
+                      </div>
+                      <div class="refund-warning">
+                        Registre somente depois que o dinheiro tiver sido efetivamente devolvido pelo meio de pagamento correspondente.
+                      </div>
+                    `
+                  }
+
+                  <div class="save-message" id="refund-message-${solicitacao.id}"></div>
+                </div>
+
                 <div class="actions">
 
                   <button
@@ -1865,6 +1955,85 @@ async function carregarDevolucoesAdmin(){
 
   loading.classList.add("hidden");
 }
+
+
+async function registrarReembolso(id){
+
+  const valor = Number(
+    document.getElementById(`refund-value-${id}`).value || 0
+  );
+
+  const metodo =
+    document.getElementById(`refund-method-${id}`).value;
+
+  const referencia =
+    document.getElementById(`refund-reference-${id}`).value.trim();
+
+  const observacao =
+    document.getElementById(`refund-note-${id}`).value.trim();
+
+  const button =
+    document.getElementById(`refund-button-${id}`);
+
+  const message =
+    document.getElementById(`refund-message-${id}`);
+
+  if(!Number.isFinite(valor) || valor <= 0){
+    message.className = "save-message error";
+    message.textContent = "Informe um valor de reembolso válido.";
+    return;
+  }
+
+  if(!metodo){
+    message.className = "save-message error";
+    message.textContent = "Selecione o método do reembolso.";
+    return;
+  }
+
+  const confirmado = window.confirm(
+    `Confirma que o reembolso de ${money(valor)} JÁ FOI realizado fora do site?`
+  );
+
+  if(!confirmado) return;
+
+  button.disabled = true;
+  button.textContent = "REGISTRANDO...";
+  message.className = "save-message";
+  message.textContent = "Registrando reembolso...";
+
+  const agora = new Date().toISOString();
+
+  const { error } =
+    await db
+      .from("solicitacoes_devolucao")
+      .update({
+        valor_reembolso: valor,
+        metodo_reembolso: metodo,
+        referencia_reembolso: referencia || null,
+        reembolso_observacao: observacao || null,
+        reembolsado_em: agora,
+        status: "reembolsado",
+        atualizado_em: agora,
+        resolvido_em: agora
+      })
+      .eq("id",id);
+
+  if(error){
+    console.error(error);
+    message.className = "save-message error";
+    message.textContent = error.message || "Não foi possível registrar o reembolso.";
+    button.disabled = false;
+    button.textContent = "REGISTRAR REEMBOLSO";
+    return;
+  }
+
+  message.className = "save-message success";
+  message.textContent = "Reembolso registrado com sucesso.";
+  button.textContent = "REEMBOLSADO ✓";
+
+  setTimeout(()=>carregarDevolucoesAdmin(),700);
+}
+
 
 async function salvarDevolucao(id){
 
