@@ -559,6 +559,69 @@ body.light-theme .return-admin-section + .return-admin-section{
 .refund-done{margin-top:12px;padding:12px;border:1px solid rgba(99,217,151,.30);border-radius:10px;color:#63d997;font-size:10px;line-height:1.7}
 body.light-theme .refund-box{background:#fafbfc;border-color:#dfe3e8}
 body.light-theme .refund-total{border-color:#e1e4e8}
+
+
+/* ===== PRODUTOS / FORNECEDORES / CALCULADORA ===== */
+.management-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr);gap:18px;align-items:start}
+.admin-card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px;margin-bottom:18px}
+.section-kicker{font-size:9px;letter-spacing:2px;color:var(--blue-light);font-weight:800;margin-bottom:7px}
+.section-title{font-family:"Barlow Condensed",sans-serif;font-size:27px;line-height:1;margin:0 0 8px}
+.section-subtitle{color:var(--muted);font-size:11px;line-height:1.6;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+.admin-form .field label,.calc-input-panel .field label{display:block;font-size:9px;letter-spacing:.65px;color:var(--muted);text-transform:uppercase;margin-bottom:7px;font-weight:700}
+.admin-form .field input,.admin-form .field select,.admin-form .field textarea,.calc-input-panel .field input,.calculator-mini .field input{width:100%;border:1px solid var(--line);border-radius:10px;background:#15181e;color:#fff;padding:12px 13px;outline:none;font:inherit;font-size:12px}
+.admin-form .field textarea{resize:vertical;min-height:92px}
+.admin-form .field input:focus,.admin-form .field select:focus,.admin-form .field textarea:focus,.calc-input-panel .field input:focus,.calculator-mini .field input:focus{border-color:var(--blue-light)}
+.inline-field-action{display:grid;grid-template-columns:1fr auto;gap:8px}
+.upload-box{border:1px dashed var(--line);border-radius:13px;padding:15px}
+.image-preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.image-preview img{width:72px;height:72px;object-fit:cover;border-radius:9px;border:1px solid var(--line);background:#101218}
+.check-row-admin{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;color:var(--muted);font-size:11px}
+.check-row-admin label{display:flex;align-items:center;gap:7px}
+.form-actions-admin,.calc-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.primary-action,.secondary-action{border:0;border-radius:9px;padding:11px 15px;font-size:9px;font-weight:800;letter-spacing:.7px;cursor:pointer}
+.primary-action{background:var(--blue);color:#fff}
+.secondary-action{background:transparent;color:var(--text);border:1px solid var(--line)}
+.secondary-action.wide{width:100%;margin-top:14px}
+.primary-action:disabled,.secondary-action:disabled{opacity:.55;cursor:not-allowed}
+.admin-message{font-size:10px;margin-top:11px;min-height:14px;color:var(--muted)}
+.admin-message.success{color:#64d99b}.admin-message.error{color:#ff7d7d}
+.section-list-card{margin-top:4px}
+.list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.count-pill{font-size:9px;border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted)}
+.product-admin-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.product-admin-card{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#13161b}
+.product-admin-card img{width:100%;aspect-ratio:1.15/1;object-fit:cover;background:#0e1014;display:block}
+.product-admin-info{padding:13px}
+.product-admin-brand{font-size:8px;letter-spacing:1px;color:var(--blue-light);text-transform:uppercase;font-weight:800}
+.product-admin-name{font-family:"Barlow Condensed",sans-serif;font-size:19px;margin:4px 0}
+.product-admin-meta{font-size:9px;color:var(--muted);line-height:1.6}
+.product-admin-price{font-weight:800;margin:8px 0;font-size:13px}
+.product-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.mini-badge{font-size:7px;padding:4px 6px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.card-actions{display:flex;gap:7px}.card-actions button{flex:1}
+.supplier-admin-list{display:grid;gap:10px}
+.supplier-admin-card{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:15px;background:#13161b}
+.supplier-name{font-family:"Barlow Condensed",sans-serif;font-size:20px;margin-bottom:4px}.supplier-meta{font-size:9px;color:var(--muted);line-height:1.7}
+.supplier-card-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.flow-steps{display:grid;gap:11px}.flow-steps>div{display:grid;grid-template-columns:27px 1fr;gap:9px;align-items:center;color:var(--muted);font-size:10px}.flow-steps b{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:rgba(57,112,180,.12);color:var(--blue-light)}
+.compact-grid{grid-template-columns:1fr}
+.calculator-mini .field label{display:block;font-size:8px;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
+.calculator-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.calc-input-panel,.calc-output-panel{border:1px solid var(--line);border-radius:14px;padding:18px;background:#13161b}
+.calc-input-panel h3,.calc-output-panel h3{font-size:10px;letter-spacing:1.2px;margin:0 0 15px;color:var(--muted)}
+.calc-note{font-size:9px;color:var(--muted);line-height:1.5;margin-top:13px}
+.calc-results{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.calc-results>div{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 12px;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
+.calc-results>div:last-child{border-bottom:0}.calc-results strong{color:var(--text);font-size:12px}.calc-results .highlight{background:rgba(57,112,180,.09)}.calc-results .highlight strong{color:var(--blue-light);font-size:14px}
+.small-results{margin:14px 0}.promo-title{margin-top:19px!important}
+body.light-theme .admin-card,body.light-theme .product-admin-card,body.light-theme .supplier-admin-card,body.light-theme .calc-input-panel,body.light-theme .calc-output-panel{background:#fff;border-color:#dfe3e8}
+body.light-theme .admin-form .field input,body.light-theme .admin-form .field select,body.light-theme .admin-form .field textarea,body.light-theme .calc-input-panel .field input,body.light-theme .calculator-mini .field input{background:#fff;color:#111318;border-color:#d7dce3}
+body.light-theme .image-preview img{background:#eef0f3;border-color:#dfe3e8}
+@media(max-width:1000px){.management-grid,.calculator-layout{grid-template-columns:1fr}.product-admin-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:1}.inline-field-action{grid-template-columns:1fr}.product-admin-list{grid-template-columns:1fr}.supplier-admin-card{grid-template-columns:1fr}.supplier-card-actions{justify-content:flex-start}.admin-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.admin-tab{white-space:nowrap}.calculator-card{padding:14px}.calc-input-panel,.calc-output-panel{padding:14px}}
+
 </style>
 </head>
 
@@ -568,7 +631,8 @@ body.light-theme .refund-total{border-color:#e1e4e8}
   <a href="index.html" class="logo">URBANSTEP<span>.</span></a>
 
   <div class="header-actions">
-    <a href="minha-conta.html" class="header-link">MINHA CONTA</a>
+    <a href="index.html" class="header-link">VER LOJA</a>
+    <button class="header-link" id="adminLogout" type="button" style="background:none;border:0;cursor:pointer;color:inherit;">SAIR</button>
     <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema">
       <span id="themeIcon">☾</span>
     </button>
@@ -580,12 +644,15 @@ body.light-theme .refund-total{border-color:#e1e4e8}
   <div class="eyebrow">URBANSTEP BACKOFFICE</div>
   <h1>PAINEL ADMIN</h1>
   <div class="subtitle">
-    Controle pedidos, status de envio, rastreio, previsão, entrega e devoluções.
+    Gerencie pedidos, produtos, fornecedores, devoluções e preços em um só lugar.
   </div>
 
   <div class="admin-tabs">
     <button class="admin-tab active" id="tabPedidos" type="button">PEDIDOS</button>
+    <button class="admin-tab" id="tabProdutos" type="button">PRODUTOS</button>
+    <button class="admin-tab" id="tabFornecedores" type="button">FORNECEDORES</button>
     <button class="admin-tab" id="tabDevolucoes" type="button">DEVOLUÇÕES</button>
+    <button class="admin-tab" id="tabCalculadora" type="button">CALCULADORA</button>
   </div>
 
   <section id="pedidosAdminSection">
@@ -641,6 +708,212 @@ body.light-theme .refund-total{border-color:#e1e4e8}
 
   <section class="orders hidden" id="orders"></section>
 
+  </section>
+
+
+  <section id="produtosAdminSection" class="hidden">
+    <div class="management-grid">
+      <div class="admin-card">
+        <div class="section-kicker">CATÁLOGO</div>
+        <h2 id="productFormTitle" class="section-title">CADASTRAR PRODUTO</h2>
+        <p class="section-subtitle">Cadastre ou edite produtos da loja. O fornecedor selecionado será usado como origem do frete.</p>
+
+        <form id="productForm" class="admin-form">
+          <div class="form-grid">
+            <div class="field">
+              <label>Nome do produto *</label>
+              <input id="produtoNome" required placeholder="Ex: New Balance 9060">
+            </div>
+            <div class="field">
+              <label>Marca *</label>
+              <input id="produtoMarca" required placeholder="Ex: New Balance">
+            </div>
+            <div class="field full">
+              <label>Fornecedor *</label>
+              <div class="inline-field-action">
+                <select id="produtoFornecedor" required>
+                  <option value="">Selecione um fornecedor</option>
+                </select>
+                <button type="button" class="secondary-action" id="goFornecedorFromProduct">+ FORNECEDOR</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Preço normal *</label>
+              <input id="produtoPreco" type="number" step="0.01" min="0" required placeholder="247.00">
+            </div>
+            <div class="field">
+              <label>Preço promocional</label>
+              <input id="produtoPrecoPromocional" type="number" step="0.01" min="0" placeholder="219.90">
+            </div>
+            <div class="field">
+              <label>Desconto (%)</label>
+              <input id="produtoDesconto" type="number" step="0.01" min="0" max="100" placeholder="Calculado automaticamente">
+            </div>
+            <div class="field">
+              <label>Parcelamento</label>
+              <input id="produtoParcelamento" placeholder="Ex: 5x de R$ 49,40 sem juros">
+            </div>
+            <div class="field full">
+              <label>Tamanhos</label>
+              <input id="produtoTamanhos" placeholder="Ex: 34, 35, 36, 37, 38, 39, 40">
+            </div>
+            <div class="field full">
+              <label>Descrição</label>
+              <textarea id="produtoDescricao" rows="5" placeholder="Descrição completa do produto..."></textarea>
+            </div>
+            <div class="field full upload-box">
+              <label>Imagem principal *</label>
+              <input id="produtoImagemPrincipal" type="file" accept="image/*">
+              <div id="produtoPrincipalPreview" class="image-preview"></div>
+            </div>
+            <div class="field full upload-box">
+              <label>Outras imagens</label>
+              <input id="produtoOutrasImagens" type="file" accept="image/*" multiple>
+              <div id="produtoOutrasPreview" class="image-preview"></div>
+            </div>
+          </div>
+
+          <div class="check-row-admin">
+            <label><input id="produtoLancamento" type="checkbox"> Mostrar em Lançamentos</label>
+            <label><input id="produtoAtivo" type="checkbox" checked> Produto ativo</label>
+          </div>
+
+          <div class="form-actions-admin">
+            <button class="primary-action" id="productSaveBtn" type="submit">CADASTRAR PRODUTO</button>
+            <button class="secondary-action hidden" id="productCancelEdit" type="button">CANCELAR EDIÇÃO</button>
+            <button class="secondary-action" id="goCalculatorFromProduct" type="button">ABRIR CALCULADORA</button>
+          </div>
+          <div id="productAdminMessage" class="admin-message"></div>
+        </form>
+      </div>
+
+      <div class="admin-card calculator-mini">
+        <div class="section-kicker">PREÇO RÁPIDO</div>
+        <h2 class="section-title">CALCULADORA</h2>
+        <p class="section-subtitle">Faça uma simulação sem sair do cadastro.</p>
+        <div class="form-grid compact-grid">
+          <div class="field"><label>Custo fornecedor</label><input id="miniCusto" type="number" step="0.01" min="0"></div>
+          <div class="field"><label>Preço de venda</label><input id="miniVenda" type="number" step="0.01" min="0"></div>
+          <div class="field"><label>Frete que você paga</label><input id="miniFrete" type="number" step="0.01" min="0" value="0"></div>
+          <div class="field"><label>Taxa pagamento (%)</label><input id="miniTaxa" type="number" step="0.01" min="0" value="0"></div>
+        </div>
+        <div class="calc-results small-results">
+          <div><span>Lucro estimado</span><strong id="miniLucro">R$ 0,00</strong></div>
+          <div><span>Margem</span><strong id="miniMargem">0%</strong></div>
+        </div>
+        <button class="secondary-action wide" id="goFullCalculator" type="button">CALCULADORA COMPLETA</button>
+      </div>
+    </div>
+
+    <div class="admin-card section-list-card">
+      <div class="list-head">
+        <div>
+          <div class="section-kicker">CATÁLOGO</div>
+          <h2 class="section-title">PRODUTOS CADASTRADOS</h2>
+        </div>
+        <span class="count-pill" id="productCount">0 produtos</span>
+      </div>
+      <div id="productsLoading" class="empty"><strong>Carregando produtos...</strong>Aguarde um instante.</div>
+      <div id="productsList" class="product-admin-list hidden"></div>
+    </div>
+  </section>
+
+  <section id="fornecedoresAdminSection" class="hidden">
+    <div class="management-grid suppliers-grid">
+      <div class="admin-card">
+        <div class="section-kicker">LOGÍSTICA</div>
+        <h2 id="supplierFormTitle" class="section-title">CADASTRAR FORNECEDOR</h2>
+        <p class="section-subtitle">O CEP cadastrado aqui é usado como CEP de origem para o cálculo do frete.</p>
+        <form id="supplierForm" class="admin-form">
+          <div class="form-grid">
+            <div class="field full"><label>Nome do fornecedor *</label><input id="supplierName" required placeholder="Ex: Cammys store"></div>
+            <div class="field"><label>CEP *</label><input id="supplierCep" required maxlength="9" placeholder="00000-000"></div>
+            <div class="field"><label>Contato</label><input id="supplierContact" placeholder="WhatsApp, telefone ou e-mail"></div>
+            <div class="field"><label>Rua</label><input id="supplierStreet"></div>
+            <div class="field"><label>Número</label><input id="supplierNumber"></div>
+            <div class="field"><label>Bairro</label><input id="supplierDistrict"></div>
+            <div class="field"><label>Cidade</label><input id="supplierCity"></div>
+            <div class="field"><label>Estado</label><input id="supplierState" maxlength="2" placeholder="MG"></div>
+          </div>
+          <div class="form-actions-admin">
+            <button class="primary-action" id="supplierSaveBtn" type="submit">CADASTRAR FORNECEDOR</button>
+            <button class="secondary-action hidden" id="supplierCancelEdit" type="button">CANCELAR EDIÇÃO</button>
+          </div>
+          <div id="supplierMessage" class="admin-message"></div>
+        </form>
+      </div>
+
+      <div class="admin-card supplier-help-card">
+        <div class="section-kicker">COMO FUNCIONA</div>
+        <h2 class="section-title">FORNECEDOR + FRETE</h2>
+        <p class="section-subtitle">Depois de cadastrar o fornecedor, ele aparece automaticamente no cadastro dos produtos.</p>
+        <div class="flow-steps">
+          <div><b>1</b><span>Cadastre nome e CEP do fornecedor.</span></div>
+          <div><b>2</b><span>No produto, escolha esse fornecedor.</span></div>
+          <div><b>3</b><span>O checkout usa o CEP dele como origem do frete.</span></div>
+        </div>
+        <button class="secondary-action wide" id="goProductFromSupplier" type="button">IR PARA PRODUTOS</button>
+      </div>
+    </div>
+
+    <div class="admin-card section-list-card">
+      <div class="list-head">
+        <div><div class="section-kicker">LOGÍSTICA</div><h2 class="section-title">FORNECEDORES CADASTRADOS</h2></div>
+        <span class="count-pill" id="supplierCount">0 fornecedores</span>
+      </div>
+      <div id="suppliersLoading" class="empty"><strong>Carregando fornecedores...</strong>Aguarde um instante.</div>
+      <div id="suppliersList" class="supplier-admin-list hidden"></div>
+    </div>
+  </section>
+
+  <section id="calculadoraAdminSection" class="hidden">
+    <div class="admin-card calculator-card">
+      <div class="section-kicker">PRECIFICAÇÃO</div>
+      <h2 class="section-title">CALCULADORA DE CUSTO, LUCRO E PROMOÇÃO</h2>
+      <p class="section-subtitle">Simule o custo real da venda antes de definir o preço do produto. Nenhum valor desta calculadora é salvo no banco.</p>
+
+      <div class="calculator-layout">
+        <div class="calc-input-panel">
+          <h3>CUSTOS E PREÇO</h3>
+          <div class="form-grid">
+            <div class="field"><label>Custo no fornecedor (R$)</label><input id="calcCost" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Preço normal de venda (R$)</label><input id="calcNormal" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Preço promocional (R$)</label><input id="calcPromo" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Frete real pago pela loja (R$)</label><input id="calcFreteReal" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Frete cobrado do cliente (R$)</label><input id="calcFreteCobrado" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Taxa sobre a venda (%)</label><input id="calcTaxPercent" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Taxa fixa (R$)</label><input id="calcTaxFixed" type="number" min="0" step="0.01" value="0"></div>
+            <div class="field"><label>Outros custos (R$)</label><input id="calcOther" type="number" min="0" step="0.01" value="0"></div>
+          </div>
+          <div class="calc-note">A taxa percentual é calculada sobre o valor recebido do cliente: produto + eventual frete cobrado.</div>
+        </div>
+
+        <div class="calc-output-panel">
+          <h3>RESULTADO NO PREÇO NORMAL</h3>
+          <div class="calc-results">
+            <div><span>Receita do cliente</span><strong id="resNormalRevenue">R$ 0,00</strong></div>
+            <div><span>Taxas estimadas</span><strong id="resNormalFees">R$ 0,00</strong></div>
+            <div><span>Frete bancado pela loja</span><strong id="resNormalShipping">R$ 0,00</strong></div>
+            <div><span>Custo total</span><strong id="resNormalCost">R$ 0,00</strong></div>
+            <div class="highlight"><span>Lucro estimado</span><strong id="resNormalProfit">R$ 0,00</strong></div>
+            <div><span>Margem sobre a receita</span><strong id="resNormalMargin">0%</strong></div>
+          </div>
+
+          <h3 class="promo-title">RESULTADO NA PROMOÇÃO</h3>
+          <div class="calc-results">
+            <div><span>Desconto aplicado</span><strong id="resDiscount">0%</strong></div>
+            <div><span>Taxas estimadas</span><strong id="resPromoFees">R$ 0,00</strong></div>
+            <div class="highlight"><span>Lucro na promoção</span><strong id="resPromoProfit">R$ 0,00</strong></div>
+            <div><span>Margem na promoção</span><strong id="resPromoMargin">0%</strong></div>
+          </div>
+          <div class="calc-actions">
+            <button class="primary-action" id="useCalculatorPrice" type="button">USAR PREÇOS NO PRODUTO</button>
+            <button class="secondary-action" id="clearCalculator" type="button">LIMPAR</button>
+          </div>
+          <div id="calculatorMessage" class="admin-message"></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="devolucoesAdminSection" class="hidden">
@@ -1444,35 +1717,36 @@ async function salvarPedido(id){
    ABAS ADMIN
 ========================================= */
 
-const tabPedidos =
-  document.getElementById("tabPedidos");
+const adminTabMap = {
+  pedidos:{button:document.getElementById("tabPedidos"),section:document.getElementById("pedidosAdminSection")},
+  produtos:{button:document.getElementById("tabProdutos"),section:document.getElementById("produtosAdminSection")},
+  fornecedores:{button:document.getElementById("tabFornecedores"),section:document.getElementById("fornecedoresAdminSection")},
+  devolucoes:{button:document.getElementById("tabDevolucoes"),section:document.getElementById("devolucoesAdminSection")},
+  calculadora:{button:document.getElementById("tabCalculadora"),section:document.getElementById("calculadoraAdminSection")}
+};
 
-const tabDevolucoes =
-  document.getElementById("tabDevolucoes");
-
-const pedidosAdminSection =
-  document.getElementById("pedidosAdminSection");
-
-const devolucoesAdminSection =
-  document.getElementById("devolucoesAdminSection");
-
-function abrirPedidosAdmin(){
-  tabPedidos.classList.add("active");
-  tabDevolucoes.classList.remove("active");
-  pedidosAdminSection.classList.remove("hidden");
-  devolucoesAdminSection.classList.add("hidden");
+function abrirAbaAdmin(nome){
+  Object.values(adminTabMap).forEach(item=>{
+    item.button.classList.remove("active");
+    item.section.classList.add("hidden");
+  });
+  const alvo=adminTabMap[nome];
+  if(!alvo) return;
+  alvo.button.classList.add("active");
+  alvo.section.classList.remove("hidden");
+  if(nome === "produtos") carregarProdutosAdmin();
+  if(nome === "fornecedores") carregarFornecedoresAdmin();
+  if(nome === "devolucoes") carregarDevolucoesAdmin();
+  if(nome === "calculadora") calcularPrecificacao();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function abrirDevolucoesAdmin(){
-  tabDevolucoes.classList.add("active");
-  tabPedidos.classList.remove("active");
-  pedidosAdminSection.classList.add("hidden");
-  devolucoesAdminSection.classList.remove("hidden");
-  carregarDevolucoesAdmin();
-}
+function abrirPedidosAdmin(){abrirAbaAdmin("pedidos");}
+function abrirDevolucoesAdmin(){abrirAbaAdmin("devolucoes");}
 
-tabPedidos.addEventListener("click",abrirPedidosAdmin);
-tabDevolucoes.addEventListener("click",abrirDevolucoesAdmin);
+Object.entries(adminTabMap).forEach(([nome,item])=>{
+  item.button.addEventListener("click",()=>abrirAbaAdmin(nome));
+});
 
 
 /* =========================================
@@ -2133,6 +2407,283 @@ async function salvarDevolucao(id){
 }
 
 
+
+
+/* =========================================
+   PRODUTOS
+========================================= */
+let productEditingId = null;
+let productExistingMainImage = "";
+let productExistingImages = [];
+let fornecedoresCacheAdmin = [];
+
+function parseImages(value){
+  if(Array.isArray(value)) return value;
+  if(!value) return [];
+  try{
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [];
+  }catch{return []}
+}
+
+async function uploadProductImage(file){
+  const ext=(file.name.split(".").pop() || "jpg").toLowerCase();
+  const fileName=`${Date.now()}-${crypto.randomUUID()}.${ext}`;
+  const {error}=await db.storage.from("produtos").upload(fileName,file,{cacheControl:"3600",upsert:false});
+  if(error) throw error;
+  return db.storage.from("produtos").getPublicUrl(fileName).data.publicUrl;
+}
+
+function atualizarDescontoProduto(){
+  const normal=Number(document.getElementById("produtoPreco").value||0);
+  const promo=Number(document.getElementById("produtoPrecoPromocional").value||0);
+  const campo=document.getElementById("produtoDesconto");
+  if(normal>0 && promo>0 && promo<normal){
+    campo.value=((1-promo/normal)*100).toFixed(2).replace(/\.00$/,"");
+  }else if(!promo || promo>=normal){
+    campo.value="";
+  }
+}
+
+document.getElementById("produtoPreco").addEventListener("input",atualizarDescontoProduto);
+document.getElementById("produtoPrecoPromocional").addEventListener("input",atualizarDescontoProduto);
+
+document.getElementById("produtoImagemPrincipal").addEventListener("change",function(){
+  const box=document.getElementById("produtoPrincipalPreview"); box.innerHTML="";
+  if(this.files[0]){const img=document.createElement("img");img.src=URL.createObjectURL(this.files[0]);box.appendChild(img)}
+});
+document.getElementById("produtoOutrasImagens").addEventListener("change",function(){
+  const box=document.getElementById("produtoOutrasPreview");box.innerHTML="";
+  [...this.files].forEach(file=>{const img=document.createElement("img");img.src=URL.createObjectURL(file);box.appendChild(img)});
+});
+
+async function carregarFornecedoresSelect(){
+  const {data,error}=await db.from("fornecedores").select("id,nome,cep").order("nome",{ascending:true});
+  if(error){console.error(error);return}
+  fornecedoresCacheAdmin=data||[];
+  const select=document.getElementById("produtoFornecedor");
+  const current=select.value;
+  select.innerHTML='<option value="">Selecione um fornecedor</option>'+fornecedoresCacheAdmin.map(f=>`<option value="${f.id}">${escapeHtml(f.nome)}${f.cep ? ` — ${escapeHtml(f.cep)}` : ""}</option>`).join("");
+  if(current) select.value=current;
+}
+
+async function carregarProdutosAdmin(){
+  const loading=document.getElementById("productsLoading");
+  const list=document.getElementById("productsList");
+  loading.classList.remove("hidden"); list.classList.add("hidden");
+  await carregarFornecedoresSelect();
+  const {data,error}=await db.from("produtos").select("*").order("created_at",{ascending:false});
+  if(error){loading.innerHTML=`<strong>Erro ao carregar produtos.</strong>${escapeHtml(error.message)}`;return}
+  const produtos=data||[];
+  document.getElementById("productCount").textContent=`${produtos.length} produto(s)`;
+  loading.classList.add("hidden"); list.classList.remove("hidden");
+  if(!produtos.length){list.innerHTML='<div class="empty"><strong>Nenhum produto cadastrado.</strong>Cadastre o primeiro produto acima.</div>';return}
+  const fornecedoresMap=Object.fromEntries(fornecedoresCacheAdmin.map(f=>[String(f.id),f.nome]));
+  list.innerHTML=produtos.map(p=>{
+    const precoAtual=Number(p.preco_promocional || p.preco || 0);
+    return `<article class="product-admin-card">
+      <img src="${escapeHtml(p.imagem_principal||"")}" alt="${escapeHtml(p.nome||"")}" onerror="this.style.visibility='hidden'">
+      <div class="product-admin-info">
+        <div class="product-admin-brand">${escapeHtml(p.marca||"")}</div>
+        <div class="product-admin-name">${escapeHtml(p.nome||"")}</div>
+        <div class="product-admin-meta">Fornecedor: ${escapeHtml(fornecedoresMap[String(p.fornecedor_id)]||"Não informado")}</div>
+        <div class="product-admin-price">${money(precoAtual)}</div>
+        <div class="product-badges">${p.lancamento?'<span class="mini-badge">LANÇAMENTO</span>':''}${!p.ativo?'<span class="mini-badge">INATIVO</span>':'<span class="mini-badge">ATIVO</span>'}</div>
+        <div class="card-actions">
+          <button class="secondary-action" type="button" onclick="editarProdutoAdmin(${p.id})">EDITAR</button>
+          <button class="secondary-action" type="button" onclick="excluirProdutoAdmin(${p.id})">EXCLUIR</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+document.getElementById("productForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=document.getElementById("productSaveBtn");
+  const msg=document.getElementById("productAdminMessage");
+  btn.disabled=true; msg.className="admin-message"; msg.textContent="Salvando produto...";
+  try{
+    let mainImage=productExistingMainImage;
+    const mainFile=document.getElementById("produtoImagemPrincipal").files[0];
+    if(mainFile) mainImage=await uploadProductImage(mainFile);
+    if(!mainImage) throw new Error("Escolha uma imagem principal.");
+    const extras=[...productExistingImages];
+    for(const file of [...document.getElementById("produtoOutrasImagens").files]) extras.push(await uploadProductImage(file));
+    const normal=Number(document.getElementById("produtoPreco").value||0);
+    const promoValue=document.getElementById("produtoPrecoPromocional").value;
+    const descontoValue=document.getElementById("produtoDesconto").value;
+    const fornecedorValue=document.getElementById("produtoFornecedor").value;
+    if(!fornecedorValue) throw new Error("Selecione o fornecedor do produto.");
+    const payload={
+      nome:document.getElementById("produtoNome").value.trim(),
+      marca:document.getElementById("produtoMarca").value.trim(),
+      preco:normal,
+      preco_promocional:promoValue ? Number(promoValue) : null,
+      desconto:descontoValue ? Number(descontoValue) : null,
+      parcelamento:document.getElementById("produtoParcelamento").value.trim(),
+      descricao:document.getElementById("produtoDescricao").value.trim(),
+      tamanhos:document.getElementById("produtoTamanhos").value.trim(),
+      imagem_principal:mainImage,
+      imagens:JSON.stringify(extras),
+      lancamento:document.getElementById("produtoLancamento").checked,
+      ativo:document.getElementById("produtoAtivo").checked,
+      fornecedor_id:Number(fornecedorValue)
+    };
+    let result;
+    if(productEditingId) result=await db.from("produtos").update(payload).eq("id",productEditingId);
+    else result=await db.from("produtos").insert(payload);
+    if(result.error) throw result.error;
+    msg.classList.add("success");msg.textContent=productEditingId?"Produto atualizado com sucesso!":"Produto cadastrado com sucesso!";
+    resetProductForm();
+    await carregarProdutosAdmin();
+  }catch(error){console.error(error);msg.classList.add("error");msg.textContent="Erro: "+(error.message||"não foi possível salvar.")}
+  finally{btn.disabled=false}
+});
+
+window.editarProdutoAdmin=async function(id){
+  const {data,error}=await db.from("produtos").select("*").eq("id",id).single();
+  if(error){alert("Não foi possível carregar o produto: "+error.message);return}
+  productEditingId=data.id; productExistingMainImage=data.imagem_principal||""; productExistingImages=parseImages(data.imagens);
+  document.getElementById("produtoNome").value=data.nome||"";
+  document.getElementById("produtoMarca").value=data.marca||"";
+  document.getElementById("produtoFornecedor").value=data.fornecedor_id??"";
+  document.getElementById("produtoPreco").value=data.preco??"";
+  document.getElementById("produtoPrecoPromocional").value=data.preco_promocional??"";
+  document.getElementById("produtoDesconto").value=data.desconto??"";
+  document.getElementById("produtoParcelamento").value=data.parcelamento||"";
+  document.getElementById("produtoTamanhos").value=data.tamanhos||"";
+  document.getElementById("produtoDescricao").value=data.descricao||"";
+  document.getElementById("produtoLancamento").checked=!!data.lancamento;
+  document.getElementById("produtoAtivo").checked=!!data.ativo;
+  document.getElementById("produtoPrincipalPreview").innerHTML=productExistingMainImage?`<img src="${escapeHtml(productExistingMainImage)}">`:"";
+  document.getElementById("produtoOutrasPreview").innerHTML=productExistingImages.map(url=>`<img src="${escapeHtml(url)}">`).join("");
+  document.getElementById("productFormTitle").textContent="EDITAR PRODUTO";
+  document.getElementById("productSaveBtn").textContent="SALVAR ALTERAÇÕES";
+  document.getElementById("productCancelEdit").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.excluirProdutoAdmin=async function(id){
+  if(!confirm("Tem certeza que deseja excluir este produto?")) return;
+  const {error}=await db.from("produtos").delete().eq("id",id);
+  if(error){alert("Erro ao excluir: "+error.message);return}
+  if(productEditingId===id) resetProductForm();
+  await carregarProdutosAdmin();
+};
+
+function resetProductForm(){
+  document.getElementById("productForm").reset();
+  document.getElementById("produtoAtivo").checked=true;
+  document.getElementById("produtoPrincipalPreview").innerHTML="";
+  document.getElementById("produtoOutrasPreview").innerHTML="";
+  document.getElementById("productFormTitle").textContent="CADASTRAR PRODUTO";
+  document.getElementById("productSaveBtn").textContent="CADASTRAR PRODUTO";
+  document.getElementById("productCancelEdit").classList.add("hidden");
+  productEditingId=null;productExistingMainImage="";productExistingImages=[];
+}
+document.getElementById("productCancelEdit").addEventListener("click",resetProductForm);
+
+/* =========================================
+   FORNECEDORES
+========================================= */
+let supplierEditingId=null;
+
+function onlyDigits(v){return String(v||"").replace(/\D/g,"")}
+function maskCep(v){const d=onlyDigits(v).slice(0,8);return d.length>5?d.slice(0,5)+"-"+d.slice(5):d}
+document.getElementById("supplierCep").addEventListener("input",e=>e.target.value=maskCep(e.target.value));
+document.getElementById("supplierState").addEventListener("input",e=>e.target.value=e.target.value.replace(/[^a-z]/gi,"").slice(0,2).toUpperCase());
+
+async function carregarFornecedoresAdmin(){
+  const loading=document.getElementById("suppliersLoading");const list=document.getElementById("suppliersList");
+  loading.classList.remove("hidden");list.classList.add("hidden");
+  const {data,error}=await db.from("fornecedores").select("*").order("created_at",{ascending:false});
+  if(error){loading.innerHTML=`<strong>Erro ao carregar fornecedores.</strong>${escapeHtml(error.message)}`;return}
+  const arr=data||[];fornecedoresCacheAdmin=arr;
+  document.getElementById("supplierCount").textContent=`${arr.length} fornecedor(es)`;
+  loading.classList.add("hidden");list.classList.remove("hidden");
+  if(!arr.length){list.innerHTML='<div class="empty"><strong>Nenhum fornecedor cadastrado.</strong>Cadastre o primeiro fornecedor acima.</div>';return}
+  list.innerHTML=arr.map(f=>`<div class="supplier-admin-card">
+    <div><div class="supplier-name">${escapeHtml(f.nome||"")}</div><div class="supplier-meta">CEP: ${escapeHtml(f.cep||"—")} · ${escapeHtml([f.cidade,f.estado].filter(Boolean).join(" / ")||"Cidade não informada")}<br>${escapeHtml(f.contato||"Contato não informado")}</div></div>
+    <div class="supplier-card-actions"><button class="secondary-action" type="button" onclick="editarFornecedorAdmin(${f.id})">EDITAR</button><button class="secondary-action" type="button" onclick="excluirFornecedorAdmin(${f.id})">EXCLUIR</button></div>
+  </div>`).join("");
+}
+
+document.getElementById("supplierForm").addEventListener("submit",async e=>{
+  e.preventDefault();const btn=document.getElementById("supplierSaveBtn");const msg=document.getElementById("supplierMessage");
+  btn.disabled=true;msg.className="admin-message";msg.textContent="Salvando fornecedor...";
+  try{
+    const cep=onlyDigits(document.getElementById("supplierCep").value);
+    if(cep.length!==8) throw new Error("Informe um CEP válido com 8 números.");
+    const payload={
+      nome:document.getElementById("supplierName").value.trim(),cep,
+      rua:document.getElementById("supplierStreet").value.trim(),numero:document.getElementById("supplierNumber").value.trim(),
+      bairro:document.getElementById("supplierDistrict").value.trim(),cidade:document.getElementById("supplierCity").value.trim(),
+      estado:document.getElementById("supplierState").value.trim().toUpperCase(),contato:document.getElementById("supplierContact").value.trim()
+    };
+    let result=supplierEditingId?await db.from("fornecedores").update(payload).eq("id",supplierEditingId):await db.from("fornecedores").insert(payload);
+    if(result.error) throw result.error;
+    msg.classList.add("success");msg.textContent=supplierEditingId?"Fornecedor atualizado com sucesso!":"Fornecedor cadastrado com sucesso!";
+    resetSupplierForm();await carregarFornecedoresAdmin();await carregarFornecedoresSelect();
+  }catch(error){console.error(error);msg.classList.add("error");msg.textContent="Erro: "+(error.message||"não foi possível salvar.")}
+  finally{btn.disabled=false}
+});
+
+window.editarFornecedorAdmin=async function(id){
+  const {data,error}=await db.from("fornecedores").select("*").eq("id",id).single();if(error){alert("Não foi possível carregar o fornecedor: "+error.message);return}
+  supplierEditingId=data.id;document.getElementById("supplierName").value=data.nome||"";document.getElementById("supplierCep").value=maskCep(data.cep||"");
+  document.getElementById("supplierStreet").value=data.rua||"";document.getElementById("supplierNumber").value=data.numero||"";document.getElementById("supplierDistrict").value=data.bairro||"";
+  document.getElementById("supplierCity").value=data.cidade||"";document.getElementById("supplierState").value=data.estado||"";document.getElementById("supplierContact").value=data.contato||"";
+  document.getElementById("supplierFormTitle").textContent="EDITAR FORNECEDOR";document.getElementById("supplierSaveBtn").textContent="SALVAR ALTERAÇÕES";document.getElementById("supplierCancelEdit").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.excluirFornecedorAdmin=async function(id){
+  const {count}=await db.from("produtos").select("id",{count:"exact",head:true}).eq("fornecedor_id",id);
+  if(Number(count||0)>0){alert(`Este fornecedor está vinculado a ${count} produto(s). Troque o fornecedor desses produtos antes de excluir.`);return}
+  if(!confirm("Tem certeza que deseja excluir este fornecedor?")) return;
+  const {error}=await db.from("fornecedores").delete().eq("id",id);if(error){alert("Erro ao excluir: "+error.message);return}
+  if(supplierEditingId===id) resetSupplierForm();await carregarFornecedoresAdmin();await carregarFornecedoresSelect();
+};
+
+function resetSupplierForm(){document.getElementById("supplierForm").reset();supplierEditingId=null;document.getElementById("supplierFormTitle").textContent="CADASTRAR FORNECEDOR";document.getElementById("supplierSaveBtn").textContent="CADASTRAR FORNECEDOR";document.getElementById("supplierCancelEdit").classList.add("hidden")}
+document.getElementById("supplierCancelEdit").addEventListener("click",resetSupplierForm);
+
+/* =========================================
+   CALCULADORA
+========================================= */
+function num(id){return Math.max(0,Number(document.getElementById(id).value||0))}
+function pct(v){return Number.isFinite(v)?v.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})+"%":"0%"}
+function calcScenario(productPrice){
+  const freteCobrado=num("calcFreteCobrado"), freteReal=num("calcFreteReal"), custo=num("calcCost"), taxaPercent=num("calcTaxPercent"), taxaFixa=num("calcTaxFixed"), outros=num("calcOther");
+  const receita=productPrice+freteCobrado;const fee=receita*(taxaPercent/100)+taxaFixa;const totalCost=custo+freteReal+fee+outros;const profit=receita-totalCost;const margin=receita>0?(profit/receita)*100:0;
+  return {receita,fee,totalCost,profit,margin,shippingAbsorbed:Math.max(0,freteReal-freteCobrado)};
+}
+function calcularPrecificacao(){
+  const normal=num("calcNormal"),promo=num("calcPromo");const n=calcScenario(normal);const p=calcScenario(promo||normal);const discount=(normal>0&&promo>0&&promo<normal)?(1-promo/normal)*100:0;
+  document.getElementById("resNormalRevenue").textContent=money(n.receita);document.getElementById("resNormalFees").textContent=money(n.fee);document.getElementById("resNormalShipping").textContent=money(n.shippingAbsorbed);document.getElementById("resNormalCost").textContent=money(n.totalCost);document.getElementById("resNormalProfit").textContent=money(n.profit);document.getElementById("resNormalMargin").textContent=pct(n.margin);
+  document.getElementById("resDiscount").textContent=pct(discount);document.getElementById("resPromoFees").textContent=money(p.fee);document.getElementById("resPromoProfit").textContent=money(p.profit);document.getElementById("resPromoMargin").textContent=pct(p.margin);
+}
+["calcCost","calcNormal","calcPromo","calcFreteReal","calcFreteCobrado","calcTaxPercent","calcTaxFixed","calcOther"].forEach(id=>document.getElementById(id).addEventListener("input",calcularPrecificacao));
+
+document.getElementById("clearCalculator").addEventListener("click",()=>{["calcCost","calcNormal","calcPromo","calcFreteReal","calcFreteCobrado","calcTaxPercent","calcTaxFixed","calcOther"].forEach(id=>document.getElementById(id).value="0");document.getElementById("calculatorMessage").textContent="";calcularPrecificacao()});
+document.getElementById("useCalculatorPrice").addEventListener("click",()=>{
+  const normal=num("calcNormal"),promo=num("calcPromo");if(normal<=0){const m=document.getElementById("calculatorMessage");m.className="admin-message error";m.textContent="Informe primeiro o preço normal de venda.";return}
+  document.getElementById("produtoPreco").value=normal.toFixed(2);document.getElementById("produtoPrecoPromocional").value=promo>0?promo.toFixed(2):"";atualizarDescontoProduto();
+  const m=document.getElementById("calculatorMessage");m.className="admin-message success";m.textContent="Preços enviados para o cadastro do produto.";abrirAbaAdmin("produtos");
+});
+
+function calcularMini(){
+  const custo=Math.max(0,Number(document.getElementById("miniCusto").value||0));const venda=Math.max(0,Number(document.getElementById("miniVenda").value||0));const frete=Math.max(0,Number(document.getElementById("miniFrete").value||0));const taxa=Math.max(0,Number(document.getElementById("miniTaxa").value||0));
+  const fees=venda*taxa/100;const profit=venda-custo-frete-fees;const margin=venda>0?profit/venda*100:0;document.getElementById("miniLucro").textContent=money(profit);document.getElementById("miniMargem").textContent=pct(margin);
+}
+["miniCusto","miniVenda","miniFrete","miniTaxa"].forEach(id=>document.getElementById(id).addEventListener("input",calcularMini));
+
+document.getElementById("goFornecedorFromProduct").addEventListener("click",()=>abrirAbaAdmin("fornecedores"));
+document.getElementById("goProductFromSupplier").addEventListener("click",()=>abrirAbaAdmin("produtos"));
+document.getElementById("goCalculatorFromProduct").addEventListener("click",()=>abrirAbaAdmin("calculadora"));
+document.getElementById("goFullCalculator").addEventListener("click",()=>abrirAbaAdmin("calculadora"));
+
+
 document
 .querySelectorAll(
   ".filter-btn"
@@ -2178,6 +2729,8 @@ document
   "click",
   carregarPedidos
 );
+
+document.getElementById("adminLogout").addEventListener("click",async()=>{await db.auth.signOut();window.location.href="login.html";});
 
 db.auth.onAuthStateChange(
   (
