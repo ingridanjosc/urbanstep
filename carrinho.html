@@ -315,7 +315,7 @@ body.light-theme .primary:hover:not(:disabled){background:var(--blue);color:#fff
 
         <div class="actions">
           <button class="secondary" onclick="voltarSacola()">← VOLTAR</button>
-          <button class="primary" style="margin-top:0" onclick="irRevisao()">CONTINUAR →</button>
+          <button id="reviewButton" class="primary" style="margin-top:0" onclick="irRevisao()">CONTINUAR →</button>
         </div>
       </div>
 
@@ -423,6 +423,8 @@ const CHECKOUT_KEY = "urbanstep_checkout_dados";
 let cart = loadCart();
 let opcoesFrete = [];
 let freteSelecionado = null;
+let cotacaoFrete = null;
+let cepTimer = null;
 let checkoutEmAndamento = false;
 
 function money(v){
@@ -452,8 +454,7 @@ function loadCart(){
 
 function saveCart(){
   localStorage.setItem(CART_KEY,JSON.stringify(cart));
-  freteSelecionado = null;
-  opcoesFrete = [];
+  limparCotacaoFrete();
   renderCart();
 }
 
@@ -547,7 +548,7 @@ function outroTamanho(i){
   location.href = `produto.html?id=${encodeURIComponent(cart[i].id)}`;
 }
 
-async function abrirEntrega(){
+function abrirEntrega(){
   if(!cart.length) return;
 
   document.getElementById("cartStep").classList.add("hidden");
@@ -562,10 +563,7 @@ async function abrirEntrega(){
 
   restore();
 
-  /* Se já existe endereço salvo e CEP válido,
-     calcula o frete automaticamente sem exigir
-     que a cliente apague/digite um número. */
-  await calcularFreteSalvoSePossivel();
+  void calcularFreteCarrinho();
 
   scrollTo({top:0,behavior:"smooth"});
 }
@@ -636,65 +634,37 @@ function itensPayload(){
   }));
 }
 
-function dadosEntregaPreenchidos(){
-  const d = dataForm();
-
-  return (
-    d.cliente_nome.length >= 3 &&
-    d.cliente_email.includes("@") &&
-    d.cliente_telefone.length >= 10 &&
-    d.cep.length === 8 &&
-    !!d.rua_cliente &&
-    !!d.numero_cliente &&
-    !!d.bairro_cliente &&
-    !!d.cidade_cliente &&
-    d.estado_cliente.length === 2
-  );
-}
-
-async function calcularFreteSalvoSePossivel(){
-  const cepLimpo =
-    document
-      .getElementById("cep")
-      .value
-      .replace(/\D/g,"");
-
-  if(
-    cepLimpo.length !== 8 ||
-    !dadosEntregaPreenchidos()
-  ){
-    return;
-  }
-
-  /* Se já temos opções válidas, não chama a API de novo. */
-  if(
-    Array.isArray(opcoesFrete) &&
-    opcoesFrete.length > 0 &&
-    freteSelecionado
-  ){
-    return;
-  }
-
-  const list =
-    document.getElementById("shippingList");
-
-  list.innerHTML =
-    `<div class="shipping-loading">Calculando opções de entrega...</div>`;
-
-  await calcularFreteCarrinho();
-}
-
-async function calcularFreteCarrinho(){
-  const d = dataForm();
-
-  if(!valid(d)) return;
-
-  const list = document.getElementById("shippingList");
-  list.innerHTML = `<div class="shipping-loading">Consultando opções de entrega...</div>`;
-
+function limparCotacaoFrete(){
+  clearTimeout(cepTimer);
+  cotacaoFrete?.controle.abort();
+  cotacaoFrete = null;
   freteSelecionado = null;
   opcoesFrete = [];
+  document.getElementById("shippingList").innerHTML = "";
   atualizarTotais();
+}
+
+function calcularFreteCarrinho(){
+  const cep = dataForm().cep;
+
+  if(cotacaoFrete?.cep === cep) return cotacaoFrete.promessa;
+
+  limparCotacaoFrete();
+  if(cep.length !== 8 || !cart.length) return;
+
+  const controle = new AbortController();
+  cotacaoFrete = {
+    cep,
+    controle,
+    promessa: buscarOpcoesFrete(cep, controle.signal)
+  };
+
+  return cotacaoFrete.promessa;
+}
+
+async function buscarOpcoesFrete(cep, sinal){
+  const list = document.getElementById("shippingList");
+  list.innerHTML = `<div class="shipping-loading">Consultando opções de entrega...</div>`;
 
   try{
     const response = await fetch(
@@ -705,14 +675,17 @@ async function calcularFreteCarrinho(){
           "Content-Type":"application/json",
           "apikey":SUPABASE_KEY
         },
+        signal:sinal,
         body:JSON.stringify({
-          cep:d.cep,
+          cep,
           itens:itensPayload()
         })
       }
     );
 
     const data = await response.json();
+
+    if(sinal.aborted) return;
 
     if(!response.ok){
       throw new Error(data.error || "Não foi possível calcular o frete.");
@@ -729,6 +702,9 @@ async function calcularFreteCarrinho(){
     atualizarTotais();
 
   }catch(error){
+    if(sinal.aborted) return;
+
+    cotacaoFrete = null;
     console.error(error);
     list.innerHTML = `<div class="shipping-loading">${esc(error.message)}</div>`;
   }
@@ -790,14 +766,25 @@ function atualizarTotais(){
   });
 }
 
-function irRevisao(){
-  const d = dataForm();
+async function irRevisao(){
+  let d = dataForm();
 
   if(!valid(d)) return;
 
-  if(!freteSelecionado){
-    alert("Calcule e escolha uma opção de frete antes de continuar.");
-    return;
+  if(!freteSelecionado || cotacaoFrete?.cep !== d.cep){
+    const botao = document.getElementById("reviewButton");
+    botao.disabled = true;
+
+    try{
+      await calcularFreteCarrinho();
+    }finally{
+      botao.disabled = false;
+    }
+
+    if(document.getElementById("deliveryStep").classList.contains("hidden")) return;
+
+    d = dataForm();
+    if(!freteSelecionado || cotacaoFrete?.cep !== d.cep || !valid(d)) return;
   }
 
   localStorage.setItem(
@@ -874,50 +861,16 @@ function formatCep(v){
   return c.length > 5 ? c.slice(0,5) + "-" + c.slice(5) : c;
 }
 
-let cepTimer = null;
-
 document.getElementById("cep").addEventListener("input",e=>{
   e.target.value = formatCep(e.target.value);
 
-  // Se o CEP mudou, a cotação antiga deixa de valer.
-  freteSelecionado = null;
-  opcoesFrete = [];
-  document.getElementById("shippingList").innerHTML = "";
-  atualizarTotais();
+  const cep = dataForm().cep;
+  if(cotacaoFrete?.cep === cep) return;
 
-  clearTimeout(cepTimer);
-
-  const cepLimpo = e.target.value.replace(/\D/g,"");
-
-  if(cepLimpo.length === 8){
-
-    document.getElementById("shippingList").innerHTML =
-      `<div class="shipping-loading">Calculando opções de entrega...</div>`;
-
-    // Pequena espera para evitar várias chamadas enquanto a pessoa digita.
-    cepTimer = setTimeout(()=>{
-      calcularFreteCarrinho();
-    },500);
+  limparCotacaoFrete();
+  if(cep.length === 8){
+    cepTimer = setTimeout(calcularFreteCarrinho,500);
   }
-});
-
-/* Se a cliente alterar qualquer parte importante do endereço
-   depois de uma cotação, o frete antigo deixa de valer. */
-["rua","numero","bairro","cidade","estado"].forEach(id=>{
-  const campo = document.getElementById(id);
-
-  if(!campo) return;
-
-  campo.addEventListener("change",()=>{
-    if(!freteSelecionado && !opcoesFrete.length) return;
-
-    freteSelecionado = null;
-    opcoesFrete = [];
-    document.getElementById("shippingList").innerHTML = "";
-    atualizarTotais();
-
-    calcularFreteSalvoSePossivel();
-  });
 });
 
 async function finalizarPagamento(){
